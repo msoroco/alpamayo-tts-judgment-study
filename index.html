@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trajectory law judgment</title>
-  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./style.css?v=3">
   <script src="./config.js?v=1"></script>
   <script src="./player.js?v=1" defer></script>
-  <script src="./app.js?v=2" defer></script>
+  <script src="./app.js?v=3" defer></script>
 </head>
 <body>
   <main class="page">
@@ -24,19 +24,6 @@
     <p id="progress" class="progress" hidden></p>
     <p id="message" class="message" role="status"></p>
     <section id="study" hidden>
-      <section id="study-player">
-        <div class="views" id="views"></div>
-        <div class="controls">
-          <button type="button" id="play">Pause</button>
-          <div class="clock" id="clock">0:00.0</div>
-          <div class="rates" id="rates">
-            <button type="button" data-rate="0.5">0.5×</button>
-            <button type="button" data-rate="1" class="on">1×</button>
-            <button type="button" data-rate="1.5">1.5×</button>
-            <button type="button" data-rate="2">2×</button>
-          </div>
-        </div>
-      </section>
       <section id="law" class="law" hidden></section>
       <div id="judgment-block">
       <h2>Your judgment</h2>
@@ -52,6 +39,19 @@
         </div>
       </form>
       </div>
+      <section id="study-player">
+        <div class="views" id="views"></div>
+        <div class="controls">
+          <button type="button" id="play">Pause</button>
+          <div class="clock" id="clock">0:00.0</div>
+          <div class="rates" id="rates">
+            <button type="button" data-rate="0.5">0.5×</button>
+            <button type="button" data-rate="1" class="on">1×</button>
+            <button type="button" data-rate="1.5">1.5×</button>
+            <button type="button" data-rate="2">2×</button>
+          </div>
+        </div>
+      </section>
     </section>
   </main>
 </body>
