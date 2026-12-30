@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trajectory law judgment</title>
+  <link rel="stylesheet" href="./style.css?v=1">
+  <script src="./config.js?v=1"></script>
+  <script src="./player.js?v=1" defer></script>
+  <script src="./app.js?v=1" defer></script>
+</head>
+<body>
+  <main class="page">
+    <h1>Trajectory law judgment</h1>
+    <p class="lead">Watch the six camera views of one candidate trajectory and judge that trajectory against the law on this page.</p>
+    <ul class="meanings">
+      <li><b>Compliant</b> — the trajectory follows the law.</li>
+      <li><b>Violating</b> — the trajectory breaks the law.</li>
+      <li><b>N/A</b> — the law does not apply, for example because a required condition is missing.</li>
+    </ul>
+    <label class="name">Your name
+      <input id="name" type="text" autocomplete="name" maxlength="80">
+    </label>
+    <p id="progress" class="progress" hidden></p>
+    <p id="message" class="message" role="status"></p>
+    <section id="study" hidden>
+      <section id="study-player">
+        <div class="views" id="views"></div>
+        <div class="controls">
+          <button type="button" id="play">Pause</button>
+          <div class="clock" id="clock">0:00.0</div>
+          <div class="rates" id="rates">
+            <button type="button" data-rate="0.5">0.5×</button>
+            <button type="button" data-rate="1" class="on">1×</button>
+            <button type="button" data-rate="1.5">1.5×</button>
+            <button type="button" data-rate="2">2×</button>
+          </div>
+        </div>
+      </section>
+      <section id="law" class="law" hidden></section>
+      <h2>Your judgment</h2>
+      <p id="earlier" class="earlier" hidden>Earlier trial.</p>
+      <form id="judgment">
+        <div class="choices" id="choices"></div>
+        <label class="reason">Brief reasoning (optional)
+          <textarea id="reason" maxlength="2000" rows="3"></textarea>
+        </label>
+        <div class="actions">
+          <button type="button" id="back" hidden>Back</button>
+          <button type="submit" id="forward">Save and next</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

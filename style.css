@@ -1,0 +1,40 @@
+:root {color-scheme: light;}
+body {margin:0; background:#efece4; color:#1b2430;}
+.page {max-width:1180px; margin:0 auto; padding:1.1rem 1.2rem 2.4rem;}
+h1 {font-family:Georgia, "Iowan Old Style", Palatino, serif; font-size:28px; line-height:1.15; font-weight:600; margin:0 0 4px;}
+h2 {font-family:Georgia, "Iowan Old Style", Palatino, serif; font-size:26px; line-height:1.15; font-weight:600; margin:18px 0 0;}
+.lead {margin:0; color:#3e4a5a; font-size:15.5px; line-height:1.4; max-width:48rem;}
+.meanings {margin:6px 0 0; padding:0; list-style:none; max-width:48rem; font-size:15.5px; line-height:1.45;}
+.meanings li {margin:2px 0;}
+.name {display:block; margin-top:14px; font-family:"Segoe UI", system-ui, sans-serif; font-size:14px; max-width:280px;}
+.name input {display:block; width:100%; margin-top:4px; font:inherit; font-size:16px; padding:8px 10px; border:1px solid #c9c2b4; border-radius:8px; background:#fffdf8;}
+.progress {margin:8px 0 0; font-family:"Segoe UI", system-ui, sans-serif; font-size:15px;}
+.message {min-height:1.2em; color:#6b3a2a;}
+.law {margin:14px 0 0; background:#fffdf8; border-left:4px solid #2a6fdb; border-radius:12px; padding:12px 16px 14px;}
+.law .kicker {font-family:"Segoe UI", system-ui, sans-serif; font-size:14px; font-weight:700; color:#1e3a5f;}
+.law p {font-family:Georgia, Palatino, serif; font-size:20px; line-height:1.45; margin:6px 0 0;}
+.earlier {color:#5d6b7c; font-size:14px;}
+.choices {display:flex; flex-wrap:wrap; gap:10px 16px; margin-top:10px;}
+.choices label {font-size:18px; display:flex; gap:6px; align-items:center;}
+.reason {display:block; margin-top:10px; font-family:"Segoe UI", system-ui, sans-serif; font-size:14px;}
+.reason textarea {display:block; width:100%; margin-top:4px; font:inherit; font-size:16px; padding:8px 10px; border:1px solid #c9c2b4; border-radius:8px; background:#fffdf8; box-sizing:border-box;}
+.actions {display:flex; gap:10px; margin-top:12px;}
+button {font:inherit; font-size:16px; border-radius:8px; border:1px solid #1e3a5f; background:#1e3a5f; color:#fff; padding:8px 14px; cursor:pointer;}
+button.secondary, #back {background:#fffdf8; color:#1e3a5f;}
+button:disabled {opacity:.55; cursor:default;}
+#study-player {margin-top:12px; background:#171c25; border-radius:18px; overflow:hidden; box-shadow:0 12px 32px rgba(23,28,37,.16); color:#f4f1ea; font-family:"Segoe UI", system-ui, sans-serif;}
+#study-player .views {display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; padding:10px; background:#0d1117;}
+#study-player figure {margin:0; background:#05070a; border-radius:10px; overflow:hidden;}
+#study-player figcaption {padding:6px 8px; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:#c5d0dc;}
+#study-player video {width:100%; aspect-ratio:16/9; object-fit:contain; background:#05070a; display:block;}
+#study-player .controls {display:flex; align-items:center; gap:12px; padding:10px 14px 12px;}
+#study-player .clock {font-variant-numeric:tabular-nums; font-size:22px; font-weight:640; color:#ffcc66;}
+#study-player .rates {display:flex; gap:2px; margin-left:auto;}
+#study-player .rates button {background:transparent; color:#8b97a8; border:0; padding:2px 6px; font-size:13px;}
+#study-player .rates button.on {color:#f7f4ee; font-weight:680;}
+@media (max-width:860px) {
+  #study-player .views {grid-template-columns:repeat(2, minmax(0,1fr));}
+}
+@media (max-width:560px) {
+  #study-player .views {grid-template-columns:1fr;}
+}
