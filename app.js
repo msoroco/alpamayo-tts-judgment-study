@@ -175,7 +175,7 @@ document.getElementById("back").addEventListener("click", () => {
 const linkedTrial = reviewTrialId();
 if (linkedTrial) {
   $("name").closest("label").hidden = true;
-  $("judgment").hidden = true;
+  $("judgment-block").hidden = true;
   say("Loading the trial…");
   presentTrial(linkedTrial).then(() => say("")).catch(error => say(error.message));
 }
