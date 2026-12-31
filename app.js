@@ -41,7 +41,12 @@ function nameOf() {
   return $("name").value.trim().replace(/\s+/g, " ").replace(/[/\\:\u0000]/g, " ").trim();
 }
 function testing(name) { return name.toLowerCase() === "testing"; }
-function say(text) { $("message").textContent = text || ""; }
+function say(text) {
+  const value = text || "";
+  $("message").textContent = value;
+  const bottom = $("message-bottom");
+  if (bottom) bottom.textContent = value;
+}
 function labelledCount(history) {
   return (history || []).filter(row => row.verdict).length;
 }
