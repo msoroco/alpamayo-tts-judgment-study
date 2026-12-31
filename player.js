@@ -57,10 +57,31 @@
     rate = 1;
     $("play").textContent = "Pause";
     setRate(1);
-    (views || []).forEach(view => {
+    const order = [
+      "camera_front_wide_120fov",
+      "camera_front_tele_30fov",
+      "camera_cross_left_120fov",
+      "camera_cross_right_120fov",
+      "camera_rear_left_70fov",
+      "camera_rear_right_70fov"
+    ];
+    const shortLabel = {
+      camera_front_wide_120fov: "FW",
+      camera_front_tele_30fov: "FT",
+      camera_cross_left_120fov: "FL",
+      camera_cross_right_120fov: "FR",
+      camera_rear_left_70fov: "RL",
+      camera_rear_right_70fov: "RR"
+    };
+    const byCamera = {};
+    (views || []).forEach(view => { byCamera[view.camera] = view; });
+    order.forEach(camera => {
+      const view = byCamera[camera];
+      if (!view) return;
       const figure = document.createElement("figure");
+      figure.dataset.camera = camera;
       const caption = document.createElement("figcaption");
-      caption.textContent = view.label || view.camera || "View";
+      caption.textContent = shortLabel[camera] || view.label || camera;
       const video = document.createElement("video");
       video.muted = true;
       video.loop = true;
