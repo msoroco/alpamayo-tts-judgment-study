@@ -53,10 +53,18 @@ button:disabled {opacity:.55; cursor:default;}
 #study-map .swatch.other {background:#7a74c9;}
 #study-map .map-error {margin:0; padding:8px; font-size:12px; color:#6b3a2a;}
 #study-player .expand {
-  position:absolute; right:6px; top:6px; z-index:1;
+  position:absolute; right:6px; bottom:6px; z-index:1;
   padding:2px 7px; font-size:11px; line-height:1.3;
   background:rgba(16,20,28,.62); border:0; border-radius:4px;
 }
+#study-player figure.expanded {
+  position:fixed; inset:0; z-index:40;
+  background:#111; display:flex; align-items:center; justify-content:center;
+}
+#study-player figure.expanded video {
+  width:100%; height:100%; aspect-ratio:auto; object-fit:contain;
+}
+body.view-expanded {overflow:hidden;}
 #study-player figure:fullscreen,
 #study-player figure:-webkit-full-screen {
   background:#111; display:flex; align-items:center; justify-content:center;

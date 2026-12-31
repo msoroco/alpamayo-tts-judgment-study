@@ -21,19 +21,47 @@
     return document.fullscreenElement || document.webkitFullscreenElement || null;
   }
 
+  function overlayFigure() {
+    return document.querySelector("#views figure.expanded");
+  }
+
+  function closeOverlay() {
+    const figure = overlayFigure();
+    if (figure) figure.classList.remove("expanded");
+    document.body.classList.remove("view-expanded");
+    syncExpandButtons();
+  }
+
+  function openOverlay(figure) {
+    closeOverlay();
+    figure.classList.add("expanded");
+    document.body.classList.add("view-expanded");
+    syncExpandButtons();
+  }
+
   function toggleFullscreen(figure) {
+    if (overlayFigure() === figure) {
+      closeOverlay();
+      return;
+    }
     const active = fullscreenElement();
     if (active === figure) {
       const exit = document.exitFullscreen || document.webkitExitFullscreen;
-      if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+      if (exit) Promise.resolve(exit.call(document)).catch(() => closeOverlay());
       return;
     }
     const request = figure.requestFullscreen || figure.webkitRequestFullscreen;
-    if (request) Promise.resolve(request.call(figure)).catch(() => {});
+    if (!request) {
+      openOverlay(figure);
+      return;
+    }
+    Promise.resolve(request.call(figure)).then(() => {
+      if (fullscreenElement() !== figure) openOverlay(figure);
+    }).catch(() => openOverlay(figure));
   }
 
   function syncExpandButtons() {
-    const active = fullscreenElement();
+    const active = fullscreenElement() || overlayFigure();
     document.querySelectorAll("#views figure").forEach(figure => {
       const button = figure.querySelector(".expand");
       if (button) button.textContent = active === figure ? "Exit full screen" : "Full screen";
@@ -158,5 +186,8 @@
     });
     document.addEventListener("fullscreenchange", syncExpandButtons);
     document.addEventListener("webkitfullscreenchange", syncExpandButtons);
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeOverlay();
+    });
   });
 })();
