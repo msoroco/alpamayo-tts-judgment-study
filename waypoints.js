@@ -55,13 +55,13 @@
     if (visible && points.length) {
       const path = points.map(point => (point[0] / 10) + "," + (point[1] / 10)).join(" ");
       nodes.push(element("polyline", {
-        points: path, fill: "none", stroke: "#f0c000", "stroke-width": 1.6,
+        points: path, fill: "none", stroke: "#2f9bff", "stroke-width": 1.6,
         "stroke-linecap": "round", "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke"
       }));
       points.forEach((point, i) => {
         nodes.push(element("circle", {
           cx: point[0] / 10, cy: point[1] / 10, r: i === 0 ? 1.7 : 1.15,
-          fill: "#f0c000", stroke: "#1b2430", "stroke-width": 0.28
+          fill: "#2f9bff", stroke: "#08325c", "stroke-width": 0.28
         }));
       });
     }
