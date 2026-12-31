@@ -27,11 +27,11 @@ button:disabled {opacity:.55; cursor:default;}
 #study-player {margin-top:12px; background:transparent; color:#1b2430; font-family:"Segoe UI", system-ui, sans-serif;}
 #study-player .views {
   display:grid;
-  grid-template-columns:repeat(4, minmax(0,1fr));
+  grid-template-columns:0.28fr 1fr 1fr 1fr 1fr 0.28fr;
   grid-template-areas:
-    ". fw ft ."
-    "fl fl fr fr"
-    ". rl rr .";
+    ". fw fw ft ft ."
+    "fl fl fl fr fr fr"
+    ". rl rl rr rr .";
   gap:6px;
   padding:0;
   background:transparent;
