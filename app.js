@@ -102,6 +102,7 @@ function prefetchTrialAssets(payload) {
   const id = candidateId(payload.views);
   if (!id) return;
   fetch("./overlays/" + id + ".json").catch(() => {});
+  fetch("./speeds/" + id + ".json").catch(() => {});
   fetch("./maps/" + id + ".json").then(response => response.ok ? response.json() : null).then(candidate => {
     if (candidate && candidate.scene) fetch("./maps/" + candidate.scene + ".json").catch(() => {});
   }).catch(() => {});
@@ -144,6 +145,9 @@ async function presentTrial(trialId) {
     jobs.push(window.mountStudyMap(trial.views || []).catch(error => {
       if (window.showStudyMapError) window.showStudyMapError(error.message || "The map could not be loaded.");
     }));
+  }
+  if (window.mountStudySpeed) {
+    jobs.push(window.mountStudySpeed(trial.views || []).catch(() => {}));
   }
   await Promise.all(jobs);
   return trial;

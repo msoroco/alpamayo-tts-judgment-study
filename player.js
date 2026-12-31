@@ -84,6 +84,7 @@
     });
     if (window.syncStudyMap) window.syncStudyMap(lead.currentTime);
     if (window.syncStudyWaypoints) window.syncStudyWaypoints(lead.currentTime);
+    if (window.syncStudySpeed) window.syncStudySpeed(lead.currentTime);
   }
 
   function setPlaying(next) {

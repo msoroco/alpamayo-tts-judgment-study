@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trajectory law judgment</title>
-  <link rel="stylesheet" href="./style.css?v=14">
+  <link rel="stylesheet" href="./style.css?v=15">
   <script src="./config.js?v=2"></script>
   <script src="./map.js?v=2" defer></script>
   <script src="./waypoints.js?v=2" defer></script>
-  <script src="./player.js?v=8" defer></script>
-  <script src="./app.js?v=8" defer></script>
+  <script src="./speed.js?v=1" defer></script>
+  <script src="./player.js?v=9" defer></script>
+  <script src="./app.js?v=9" defer></script>
 </head>
 <body>
   <main class="page">
@@ -51,6 +52,14 @@
               <span><i class="swatch vehicle"></i>Vehicle</span>
               <span><i class="swatch pedestrian"></i>Pedestrian</span>
               <span><i class="swatch other"></i>Other</span>
+            </div>
+          </div>
+          <div id="study-speed" class="study-speed" hidden>
+            <div class="speed-label">Ego speed</div>
+            <div id="study-speed-current" class="speed-value">—</div>
+            <div id="study-speed-limit-row" hidden>
+              <div class="speed-label">Speed limit</div>
+              <div id="study-speed-limit" class="speed-value limit">—</div>
             </div>
           </div>
         </div>

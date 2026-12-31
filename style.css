@@ -30,7 +30,7 @@ button:disabled {opacity:.55; cursor:default;}
   display:grid;
   grid-template-columns:repeat(4, minmax(0,1fr));
   grid-template-areas:
-    ". fw ft ."
+    ". fw ft speed"
     "fl map map fr"
     ". rl rr .";
   gap:6px;
@@ -51,6 +51,14 @@ button:disabled {opacity:.55; cursor:default;}
 #study-player .waypoints-toggle input {margin:0;}
 #study-player figure[data-camera="camera_front_wide_120fov"] {grid-area:fw;}
 #study-player figure[data-camera="camera_front_tele_30fov"] {grid-area:ft;}
+#study-speed {
+  grid-area:speed; min-width:0; align-self:stretch;
+  display:flex; flex-direction:column; justify-content:center; gap:8px;
+  padding:8px 10px; background:#fffdf8; border:1px solid #d5cfc3; border-radius:8px;
+}
+#study-speed .speed-label {font-size:12px; color:#5d6b7c;}
+#study-speed .speed-value {font-size:18px; font-weight:680; line-height:1.2; color:#1b2430;}
+#study-speed .speed-value.limit {color:#8a5a00;}
 #study-player figure[data-camera="camera_cross_left_120fov"] {grid-area:fl;}
 #study-player figure[data-camera="camera_cross_right_120fov"] {grid-area:fr;}
 #study-player figure[data-camera="camera_rear_left_70fov"] {grid-area:rl;}
@@ -107,6 +115,7 @@ body.view-expanded {overflow:hidden;}
     grid-template-columns:1fr 1fr;
     grid-template-areas:
       "fw ft"
+      "speed speed"
       "fl fr"
       "rl rr"
       "map map";
