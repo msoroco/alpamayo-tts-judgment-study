@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trajectory law judgment</title>
-  <link rel="stylesheet" href="./style.css?v=10">
+  <link rel="stylesheet" href="./style.css?v=11">
   <script src="./config.js?v=2"></script>
   <script src="./map.js?v=2" defer></script>
-  <script src="./player.js?v=7" defer></script>
-  <script src="./app.js?v=5" defer></script>
+  <script src="./waypoints.js?v=1" defer></script>
+  <script src="./player.js?v=8" defer></script>
+  <script src="./app.js?v=6" defer></script>
 </head>
 <body>
   <main class="page">
@@ -36,6 +37,7 @@
             <button type="button" data-rate="1.5">1.5×</button>
             <button type="button" data-rate="2">2×</button>
           </div>
+          <label class="waypoints-toggle"><input type="checkbox" checked> Ego waypoints</label>
         </div>
         <div class="views" id="views">
           <div id="study-map" class="study-map" hidden>
@@ -61,6 +63,7 @@
             <button type="button" data-rate="1.5">1.5×</button>
             <button type="button" data-rate="2">2×</button>
           </div>
+          <label class="waypoints-toggle"><input type="checkbox" checked> Ego waypoints</label>
         </div>
       </section>
       <div id="judgment-block">

@@ -94,6 +94,11 @@ async function presentTrial(trialId) {
   text.textContent = law.text || "";
   lawBox.append(kicker, text);
   window.mountPlayer(trial.views || []);
+  if (window.mountStudyWaypoints) {
+    try {
+      await window.mountStudyWaypoints(trial.views || []);
+    } catch (ignore) {}
+  }
   if (window.mountStudyMap) {
     try {
       await window.mountStudyMap(trial.views || []);

@@ -83,6 +83,7 @@
       node.textContent = formatTime(lead.currentTime);
     });
     if (window.syncStudyMap) window.syncStudyMap(lead.currentTime);
+    if (window.syncStudyWaypoints) window.syncStudyWaypoints(lead.currentTime);
   }
 
   function setPlaying(next) {
@@ -159,7 +160,18 @@
         event.preventDefault();
         toggleFullscreen(figure);
       });
-      figure.append(caption, video, expand);
+      const stage = document.createElement("div");
+      stage.className = "view-stage";
+      stage.append(video);
+      if (camera === "camera_front_wide_120fov") {
+        const overlay = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        overlay.classList.add("waypoints");
+        overlay.setAttribute("viewBox", "0 0 100 100");
+        overlay.setAttribute("preserveAspectRatio", "none");
+        overlay.setAttribute("aria-hidden", "true");
+        stage.append(overlay);
+      }
+      figure.append(caption, stage, expand);
       box.append(figure);
       videos.push(video);
     });
