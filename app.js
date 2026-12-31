@@ -9,6 +9,7 @@ let session = null;
 let cursor = null;
 let trial = null;
 let busy = false;
+const trialCache = new Map();
 
 function endpoint() {
   const url = window.STUDY_CONFIG && window.STUDY_CONFIG.sheetEndpoint;
@@ -68,6 +69,7 @@ async function loadSession(options = {}) {
   const history = result.history || [];
   const ids = history.map(row => row.trial_id);
   if (result.frontier && !ids.includes(result.frontier)) ids.push(result.frontier);
+  if (result.frontier) loadTrial(result.frontier).catch(() => {});
   if (options.keep && cursor != null) cursor = Math.max(0, Math.min(cursor, ids.length - 1));
   else cursor = ids.length - 1;
   await showCursor();
@@ -78,10 +80,45 @@ function reviewTrialId() {
   return /^t-[0-9a-f]{16}$/.test(id) ? id : "";
 }
 
+function candidateId(views) {
+  const src = ((views || [])[0] || {}).src || "";
+  const match = src.match(/media\/(c-[0-9a-f]{16})\//);
+  return match ? match[1] : "";
+}
+function prefetchTrialAssets(payload) {
+  (payload.views || []).forEach(view => {
+    if (!view.src) return;
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "video";
+    link.href = view.src;
+    document.head.append(link);
+  });
+  const id = candidateId(payload.views);
+  if (!id) return;
+  fetch("./overlays/" + id + ".json").catch(() => {});
+  fetch("./maps/" + id + ".json").then(response => response.ok ? response.json() : null).then(candidate => {
+    if (candidate && candidate.scene) fetch("./maps/" + candidate.scene + ".json").catch(() => {});
+  }).catch(() => {});
+}
+async function loadTrial(trialId) {
+  if (trialCache.has(trialId)) return trialCache.get(trialId);
+  const pending = fetch("./trials/" + trialId + ".json", {cache: "no-cache"}).then(async response => {
+    if (!response.ok) throw new Error("This trial is not on the site.");
+    const payload = await response.json();
+    prefetchTrialAssets(payload);
+    return payload;
+  });
+  trialCache.set(trialId, pending);
+  try {
+    return await pending;
+  } catch (error) {
+    trialCache.delete(trialId);
+    throw error;
+  }
+}
 async function presentTrial(trialId) {
-  const response = await fetch("./trials/" + trialId + ".json", {cache: "no-cache"});
-  if (!response.ok) throw new Error("This trial is not on the site.");
-  trial = await response.json();
+  trial = await loadTrial(trialId);
   $("study").hidden = false;
   const law = trial.law || {};
   const lawBox = $("law");
@@ -94,18 +131,16 @@ async function presentTrial(trialId) {
   text.textContent = law.text || "";
   lawBox.append(kicker, text);
   window.mountPlayer(trial.views || []);
+  const jobs = [];
   if (window.mountStudyWaypoints) {
-    try {
-      await window.mountStudyWaypoints(trial.views || []);
-    } catch (ignore) {}
+    jobs.push(window.mountStudyWaypoints(trial.views || []).catch(() => {}));
   }
   if (window.mountStudyMap) {
-    try {
-      await window.mountStudyMap(trial.views || []);
-    } catch (error) {
+    jobs.push(window.mountStudyMap(trial.views || []).catch(error => {
       if (window.showStudyMapError) window.showStudyMapError(error.message || "The map could not be loaded.");
-    }
+    }));
   }
+  await Promise.all(jobs);
   return trial;
 }
 
@@ -160,10 +195,10 @@ async function saveAndNext() {
     body: JSON.stringify(body)
   });
   let saved = false;
-  for (let attempt = 0; attempt < 8; attempt++) {
+  for (let attempt = 0; attempt < 10; attempt++) {
     const result = await jsonp({action: "saved", name: body.name, trial_id: body.trial_id});
     if (result && result.saved) { saved = true; break; }
-    await new Promise(resolve => setTimeout(resolve, 800));
+    await new Promise(resolve => setTimeout(resolve, 250));
   }
   if (!saved) throw new Error("The answer was not stored. Press Save and next again.");
   cursor = null;
