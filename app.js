@@ -94,6 +94,13 @@ async function presentTrial(trialId) {
   text.textContent = law.text || "";
   lawBox.append(kicker, text);
   window.mountPlayer(trial.views || []);
+  if (window.mountStudyMap) {
+    try {
+      await window.mountStudyMap(trial.views || []);
+    } catch (error) {
+      if (window.showStudyMapError) window.showStudyMapError(error.message || "The map could not be loaded.");
+    }
+  }
   return trial;
 }
 

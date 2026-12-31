@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trajectory law judgment</title>
-  <link rel="stylesheet" href="./style.css?v=7">
+  <link rel="stylesheet" href="./style.css?v=9">
   <script src="./config.js?v=2"></script>
-  <script src="./player.js?v=4" defer></script>
-  <script src="./app.js?v=3" defer></script>
+  <script src="./map.js?v=2" defer></script>
+  <script src="./player.js?v=6" defer></script>
+  <script src="./app.js?v=5" defer></script>
 </head>
 <body>
   <main class="page">
@@ -36,7 +37,21 @@
             <button type="button" data-rate="2">2×</button>
           </div>
         </div>
-        <div class="views" id="views"></div>
+        <div class="views" id="views">
+          <div id="study-map" class="study-map" hidden>
+            <svg id="study-map-svg" class="map" role="img" aria-label="Animated HD map of the ego vehicle and nearby road users">
+              <g data-map-layer></g>
+              <g data-actor-layer></g>
+            </svg>
+            <p id="study-map-error" class="map-error" hidden></p>
+            <div class="map-legend">
+              <span><i class="swatch ego"></i>Ego</span>
+              <span><i class="swatch vehicle"></i>Vehicle</span>
+              <span><i class="swatch pedestrian"></i>Pedestrian</span>
+              <span><i class="swatch other"></i>Other</span>
+            </div>
+          </div>
+        </div>
         <div class="controls">
           <button type="button" class="play">Pause</button>
           <div class="clock">0:00.0</div>

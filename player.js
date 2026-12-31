@@ -17,6 +17,29 @@
 
   function master() { return videos[0] || null; }
 
+  function fullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function toggleFullscreen(figure) {
+    const active = fullscreenElement();
+    if (active === figure) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+      return;
+    }
+    const request = figure.requestFullscreen || figure.webkitRequestFullscreen;
+    if (request) Promise.resolve(request.call(figure)).catch(() => {});
+  }
+
+  function syncExpandButtons() {
+    const active = fullscreenElement();
+    document.querySelectorAll("#views figure").forEach(figure => {
+      const button = figure.querySelector(".expand");
+      if (button) button.textContent = active === figure ? "Exit full screen" : "Full screen";
+    });
+  }
+
   function syncFromMaster() {
     const lead = master();
     if (!lead) return;
@@ -31,6 +54,7 @@
     document.querySelectorAll("#study-player .clock").forEach(node => {
       node.textContent = formatTime(lead.currentTime);
     });
+    if (window.syncStudyMap) window.syncStudyMap(lead.currentTime);
   }
 
   function setPlaying(next) {
@@ -55,7 +79,7 @@
 
   window.mountPlayer = function (views) {
     const box = $("views");
-    box.replaceChildren();
+    [...box.querySelectorAll("figure")].forEach(figure => figure.remove());
     videos = [];
     playing = true;
     rate = 1;
@@ -94,7 +118,20 @@
       video.playsInline = true;
       video.preload = "auto";
       video.src = view.src;
-      figure.append(caption, video);
+      const expand = document.createElement("button");
+      expand.type = "button";
+      expand.className = "expand";
+      expand.textContent = "Full screen";
+      expand.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        toggleFullscreen(figure);
+      });
+      video.addEventListener("dblclick", event => {
+        event.preventDefault();
+        toggleFullscreen(figure);
+      });
+      figure.append(caption, video, expand);
       box.append(figure);
       videos.push(video);
     });
@@ -119,5 +156,7 @@
         if (button) setRate(Number(button.dataset.rate));
       });
     });
+    document.addEventListener("fullscreenchange", syncExpandButtons);
+    document.addEventListener("webkitfullscreenchange", syncExpandButtons);
   });
 })();
