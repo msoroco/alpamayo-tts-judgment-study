@@ -65,13 +65,13 @@
       "camera_rear_left_70fov",
       "camera_rear_right_70fov"
     ];
-    const shortLabel = {
-      camera_front_wide_120fov: "FW",
-      camera_front_tele_30fov: "FT",
-      camera_cross_left_120fov: "FL",
-      camera_cross_right_120fov: "FR",
-      camera_rear_left_70fov: "RL",
-      camera_rear_right_70fov: "RR"
+    const fullLabel = {
+      camera_front_wide_120fov: "Front wide",
+      camera_front_tele_30fov: "Front tele",
+      camera_cross_left_120fov: "Cross left",
+      camera_cross_right_120fov: "Cross right",
+      camera_rear_left_70fov: "Rear left",
+      camera_rear_right_70fov: "Rear right"
     };
     const byCamera = {};
     (views || []).forEach(view => { byCamera[view.camera] = view; });
@@ -81,7 +81,7 @@
       const figure = document.createElement("figure");
       figure.dataset.camera = camera;
       const caption = document.createElement("figcaption");
-      caption.textContent = shortLabel[camera] || view.label || camera;
+      caption.textContent = fullLabel[camera] || view.label || camera;
       const video = document.createElement("video");
       video.muted = true;
       video.loop = true;

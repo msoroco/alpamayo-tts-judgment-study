@@ -1,7 +1,7 @@
 :root {color-scheme: light;}
 [hidden] {display:none !important;}
 body {margin:0; background:#efece4; color:#1b2430;}
-.page {max-width:1180px; margin:0 auto; padding:1.1rem 1.2rem 2.4rem;}
+.page {max-width:1280px; margin:0 auto; padding:1.1rem 1.2rem 2.4rem;}
 h1 {font-family:Georgia, "Iowan Old Style", Palatino, serif; font-size:28px; line-height:1.15; font-weight:600; margin:0 0 4px;}
 h2 {font-family:Georgia, "Iowan Old Style", Palatino, serif; font-size:26px; line-height:1.15; font-weight:600; margin:18px 0 0;}
 .instructions {margin:8px 0 0; color:#1b2430; font-size:16px; line-height:1.4; max-width:48rem;}
@@ -24,36 +24,39 @@ h2 {font-family:Georgia, "Iowan Old Style", Palatino, serif; font-size:26px; lin
 button {font:inherit; font-size:16px; border-radius:8px; border:1px solid #1e3a5f; background:#1e3a5f; color:#fff; padding:8px 14px; cursor:pointer;}
 button.secondary, #back {background:#fffdf8; color:#1e3a5f;}
 button:disabled {opacity:.55; cursor:default;}
-#study-player {margin-top:12px; background:#171c25; border-radius:14px; overflow:hidden; box-shadow:0 12px 32px rgba(23,28,37,.16); color:#f4f1ea; font-family:"Segoe UI", system-ui, sans-serif;}
+#study-player {margin-top:12px; background:transparent; color:#1b2430; font-family:"Segoe UI", system-ui, sans-serif;}
 #study-player .views {
   display:grid;
   grid-template-columns:repeat(4, minmax(0,1fr));
   grid-template-areas:
     ". fw ft ."
-    "fl . . fr"
+    "fl fl fr fr"
     ". rl rr .";
-  gap:4px;
-  padding:6px;
-  background:#0d1117;
+  gap:6px;
+  padding:0;
+  background:transparent;
 }
-#study-player figure {margin:0; background:#05070a; border-radius:8px; overflow:hidden; min-width:0;}
+#study-player figure {position:relative; margin:0; background:transparent; overflow:hidden; min-width:0;}
 #study-player figure[data-camera="camera_front_wide_120fov"] {grid-area:fw;}
 #study-player figure[data-camera="camera_front_tele_30fov"] {grid-area:ft;}
 #study-player figure[data-camera="camera_cross_left_120fov"] {grid-area:fl;}
 #study-player figure[data-camera="camera_cross_right_120fov"] {grid-area:fr;}
 #study-player figure[data-camera="camera_rear_left_70fov"] {grid-area:rl;}
 #study-player figure[data-camera="camera_rear_right_70fov"] {grid-area:rr;}
-#study-player figcaption {padding:3px 6px; font-size:11px; letter-spacing:.04em; text-transform:uppercase; color:#c5d0dc;}
-#study-player video {width:100%; height:118px; object-fit:contain; background:#05070a; display:block;}
-#study-player .controls {display:flex; align-items:center; gap:12px; padding:6px 10px 8px;}
-#study-player .clock {font-variant-numeric:tabular-nums; font-size:18px; font-weight:640; color:#ffcc66;}
-#study-player .rates {display:flex; gap:2px; margin-left:auto;}
-#study-player .rates button {background:transparent; color:#8b97a8; border:0; padding:2px 6px; font-size:13px;}
-#study-player .rates button.on {color:#f7f4ee; font-weight:680;}
-#judgment-block {margin-top:4px;}
-@media (max-width:860px) {
-  #study-player video {height:96px;}
+#study-player figcaption {
+  position:absolute; left:6px; top:6px; z-index:1;
+  padding:2px 7px; border-radius:4px;
+  background:rgba(16,20,28,.62); color:#fff;
+  font-size:12px; line-height:1.3; letter-spacing:0; text-transform:none;
 }
+#study-player video {width:100%; aspect-ratio:16/9; height:auto; object-fit:cover; background:#111; display:block;}
+#study-player .controls {display:flex; align-items:center; gap:12px; padding:8px 0 0;}
+#study-player .clock {font-variant-numeric:tabular-nums; font-size:18px; font-weight:640; color:#8a5a00;}
+#study-player .rates {display:flex; gap:2px; margin-left:auto;}
+#study-player .rates button {background:transparent; color:#5d6b7c; border:0; padding:2px 6px; font-size:13px;}
+#study-player .rates button.on {color:#1b2430; font-weight:680;}
+#study-player .controls button#play {background:#1e3a5f; color:#fff;}
+#judgment-block {margin-top:4px;}
 @media (max-width:560px) {
   #study-player .views {
     grid-template-columns:1fr 1fr;
@@ -62,5 +65,4 @@ button:disabled {opacity:.55; cursor:default;}
       "fl fr"
       "rl rr";
   }
-  #study-player video {height:110px;}
 }
