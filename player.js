@@ -28,12 +28,16 @@
       if (playing && video.paused) video.play().catch(() => {});
       if (!playing && !video.paused) video.pause();
     });
-    $("clock").textContent = formatTime(lead.currentTime);
+    document.querySelectorAll("#study-player .clock").forEach(node => {
+      node.textContent = formatTime(lead.currentTime);
+    });
   }
 
   function setPlaying(next) {
     playing = next;
-    $("play").textContent = playing ? "Pause" : "Play";
+    document.querySelectorAll("#study-player .play").forEach(button => {
+      button.textContent = playing ? "Pause" : "Play";
+    });
     videos.forEach(video => {
       video.playbackRate = rate;
       if (playing) video.play().catch(() => {});
@@ -44,7 +48,7 @@
   function setRate(next) {
     rate = next;
     videos.forEach(video => { video.playbackRate = rate; });
-    document.querySelectorAll("#rates button").forEach(button => {
+    document.querySelectorAll("#study-player .rates button").forEach(button => {
       button.classList.toggle("on", Number(button.dataset.rate) === rate);
     });
   }
@@ -55,7 +59,9 @@
     videos = [];
     playing = true;
     rate = 1;
-    $("play").textContent = "Pause";
+    document.querySelectorAll("#study-player .play").forEach(button => {
+      button.textContent = "Pause";
+    });
     setRate(1);
     const order = [
       "camera_front_wide_120fov",
@@ -104,10 +110,14 @@
   };
 
   document.addEventListener("DOMContentLoaded", () => {
-    $("play").addEventListener("click", () => setPlaying(!playing));
-    $("rates").addEventListener("click", event => {
-      const button = event.target.closest("button[data-rate]");
-      if (button) setRate(Number(button.dataset.rate));
+    document.querySelectorAll("#study-player .play").forEach(button => {
+      button.addEventListener("click", () => setPlaying(!playing));
+    });
+    document.querySelectorAll("#study-player .rates").forEach(rates => {
+      rates.addEventListener("click", event => {
+        const button = event.target.closest("button[data-rate]");
+        if (button) setRate(Number(button.dataset.rate));
+      });
     });
   });
 })();
